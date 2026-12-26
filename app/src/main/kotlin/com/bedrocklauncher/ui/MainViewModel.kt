@@ -217,8 +217,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val endpoint = _uiState.value.settings.catalogEndpointUrl
             val result = catalogRepository.syncFromBackend(endpoint)
-            val notice = if (result.errorMessage != null) {
-                StatusNotice(result.errorMessage, BannerTone.WARNING, "Settings", NoticeAction.OPEN_SETTINGS)
+            val err = result.errorMessage
+            val notice = if (err != null) {
+                StatusNotice(err, BannerTone.WARNING, "Settings", NoticeAction.OPEN_SETTINGS)
             } else {
                 StatusNotice("Catalogue updated: ${result.lastSyncedLabel}", BannerTone.SUCCESS)
             }
