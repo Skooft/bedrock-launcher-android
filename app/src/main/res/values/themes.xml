@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.BedrockLauncher" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF1A1A1A</item>
+        <item name="android:statusBarColor">#FF141414</item>
+        <item name="android:navigationBarColor">#FF141414</item>
+        <item name="android:windowFullscreen">false</item>
+    </style>
+</resources>

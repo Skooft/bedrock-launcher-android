@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24",
+  "publisher": "Your Organization",
+  "minimumLauncherVersion": "1.0.0",
+  "versions": [
+    {
+      "id": "bedrock-1.21.50",
+      "versionName": "1.21.50",
+      "versionCode": 972105001,
+      "channel": "RELEASE",
+      "releaseDate": "Dec 3, 2026",
+      "releaseNotes": "Latest stable release notes.",
+      "downloadUrl": "https://releases.yourdomain.com/bedrock/1.21.50/app-arm64.apk",
+      "fileSizeBytes": 642000000,
+      "sha256": "replace_with_actual_lowercase_sha256_hex_digest",
+      "signatureDigest": "optional_apk_signing_cert_sha256",
+      "compatibility": {
+        "minSdk": 26,
+        "supportedAbis": ["arm64-v8a", "armeabi-v7a"],
+        "packageName": "com.mojang.minecraftpe",
+        "worldFormatVersion": 12,
+        "notes": "Standard arm64/v7a release."
+      },
+      "isLatest": true
+    }
+  ],
+  "news": [
+    {
+      "id": "news-1",
+      "title": "Welcome to Bedrock Launcher",
+      "summary": "Manage authorized Bedrock versions with compatibility checks and safe world backup prompts.",
+      "category": "LAUNCHER",
+      "publishedDate": "Dec 24, 2026",
+      "artworkKey": "hero",
+      "articleUrl": "https://yourdomain.com/news/welcome"
+    }
+  ]
+}
