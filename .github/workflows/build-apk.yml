@@ -40,7 +40,24 @@ jobs:
           gradle-version: '8.8'
 
       - name: Run unit tests and build debug APK
-        run: gradle testDebugUnitTest :core:model:test assembleDebug --no-daemon --stacktrace
+        id: gradle_build
+        run: |
+          set -o pipefail
+          gradle testDebugUnitTest :core:model:test assembleDebug --no-daemon 2>&1 | tee build.log
+
+      - name: Report build errors to commit comment
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f build.log ]; then
+            ERR_TEXT=$(grep -E "^e: |FAILURE:|What went wrong:|Execution failed for task|Could not resolve|Unresolved reference|error:|Exception" build.log | tail -n 80)
+            if [ -z "$ERR_TEXT" ]; then
+              ERR_TEXT=$(tail -n 100 build.log)
+            fi
+            BODY=$(printf "Build failed. Key output:\n\`\`\`text\n%s\n\`\`\`\n" "$ERR_TEXT")
+            jq -n --arg body "$BODY" '{body: $body}' | gh api --method POST "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" --input - >/dev/null
+          fi
 
       - name: Verify APK output
         id: verify_apk
